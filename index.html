@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>JavaScript DOM Assignment — 15 Tasks</title>
+<style>
+  :root{
+    --ink:#1b1f23;
+    --paper:#f6f3ee;
+    --accent:#3457d5;
+    --accent-dark:#1f3aa8;
+    --danger:#c0392b;
+    --success:#1e8e5a;
+    --line:#dcd6c9;
+    --mono: "JetBrains Mono", "Courier New", monospace;
+    --body: "Segoe UI", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    padding:32px 16px 64px;
+  }
+  main{ max-width:760px; margin:0 auto; }
+  h1.page-title{
+    font-family:var(--mono);
+    font-size:1.4rem;
+    letter-spacing:0.5px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:12px;
+    margin-bottom:32px;
+  }
+  section{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:22px 24px 26px;
+    margin-bottom:20px;
+  }
+  section h2{
+    font-family:var(--mono);
+    font-size:0.9rem;
+    color:var(--accent-dark);
+    margin:0 0 4px;
+    text-transform:uppercase;
+    letter-spacing:1px;
+  }
+  section p.desc{
+    margin:0 0 16px;
+    color:#5a5a5a;
+    font-size:0.85rem;
+  }
+  button{
+    font-family:var(--body);
+    font-size:0.88rem;
+    padding:8px 16px;
+    border:none;
+    border-radius:4px;
+    background:var(--accent);
+    color:#fff;
+    cursor:pointer;
+    transition:background 0.15s ease;
+    margin:4px 6px 4px 0;
+  }
+  button:hover{ background:var(--accent-dark); }
+  input[type="text"], input[type="number"], input[type="password"]{
+    font-family:var(--body);
+    font-size:0.88rem;
+    padding:7px 10px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    margin:4px 6px 4px 0;
+  }
+  .result{
+    margin-top:10px;
+    font-family:var(--mono);
+    font-size:0.9rem;
+    color:var(--accent-dark);
+    min-height:1.2em;
+  }
+  .box{
+    width:120px; height:80px;
+    border:1px solid var(--line);
+    border-radius:4px;
+    margin-top:10px;
+    background:#eee;
+    transition:background 0.2s ease;
+  }
+  .count-display{
+    font-family:var(--mono);
+    font-size:1.6rem;
+    margin:0 0 10px;
+  }
+  img.task-img{
+    display:block;
+    width:160px;
+    margin-top:10px;
+    border-radius:4px;
+    border:1px solid var(--line);
+  }
+  ul#todo-list{
+    margin:12px 0 0;
+    padding-left:20px;
+    font-size:0.9rem;
+  }
+  ul#todo-list li{ margin-bottom:4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="page-title">JavaScript DOM Assignment — 15 Tasks</h1>
+
+  <!-- Task 1 -->
+  <section>
+    <h2>Task 1 — Change Text</h2>
+    <p class="desc">Button click করলে h1-এর text পরিবর্তন হবে।</p>
+    <h1 id="t1-heading">Original Heading</h1>
+    <button id="t1-btn">Change Text</button>
+  </section>
+
+  <!-- Task 2 -->
+  <section>
+    <h2>Task 2 — Change Paragraph</h2>
+    <p class="desc">Button click করলে paragraph-এর লেখা পরিবর্তন হবে।</p>
+    <p id="t2-para">I am learning JavaScript.</p>
+    <button id="t2-btn">Change Paragraph</button>
+  </section>
+
+  <!-- Task 3 -->
+  <section>
+    <h2>Task 3 — Show &amp; Hide</h2>
+    <p class="desc">Show চাপলে paragraph দেখা যাবে, Hide চাপলে লুকিয়ে যাবে।</p>
+    <p id="t3-para">This paragraph can be shown or hidden.</p>
+    <button id="t3-show-btn">Show</button>
+    <button id="t3-hide-btn">Hide</button>
+  </section>
+
+  <!-- Task 4 -->
+  <section>
+    <h2>Task 4 — Change Background Color</h2>
+    <p class="desc">Button click করলে div-এর background color পরিবর্তন হবে।</p>
+    <div id="t4-box" class="box"></div>
+    <button id="t4-btn" style="margin-top:10px;">Change Background</button>
+  </section>
+
+  <!-- Task 5 -->
+  <section>
+    <h2>Task 5 — Increase Number</h2>
+    <p class="desc">Increase চাপলে number 1 করে বাড়বে।</p>
+    <p class="count-display">Number: <span id="t5-count">0</span></p>
+    <button id="t5-btn">Increase</button>
+  </section>
+
+  <!-- Task 6 -->
+  <section>
+    <h2>Task 6 — Decrease Number</h2>
+    <p class="desc">Decrease চাপলে number 1 করে কমবে।</p>
+    <p class="count-display">Number: <span id="t6-count">10</span></p>
+    <button id="t6-btn">Decrease</button>
+  </section>
+
+  <!-- Task 7 -->
+  <section>
+    <h2>Task 7 — Counter (Increase / Decrease / Reset)</h2>
+    <p class="desc">তিনটি button দিয়ে counter নিয়ন্ত্রণ হবে।</p>
+    <p class="count-display">Counter: <span id="t7-count">0</span></p>
+    <button id="t7-inc-btn">Increase</button>
+    <button id="t7-dec-btn">Decrease</button>
+    <button id="t7-reset-btn">Reset</button>
+  </section>
+
+  <!-- Task 8 -->
+  <section>
+    <h2>Task 8 — Input Value Show</h2>
+    <p class="desc">নাম লিখে button চাপলে নিচে greeting দেখাবে।</p>
+    <input type="text" id="t8-input" placeholder="Enter your name" />
+    <button id="t8-btn">Submit</button>
+    <p class="result" id="t8-result"></p>
+  </section>
+
+  <!-- Task 9 -->
+  <section>
+    <h2>Task 9 — Change Image</h2>
+    <p class="desc">Button click করলে image পরিবর্তন হবে।</p>
+    <img id="t9-img" class="task-img" src="images/image-1.jpg" alt="Image 1" />
+    <button id="t9-btn" style="margin-top:10px;">Change Image</button>
+  </section>
+
+  <!-- Task 10 -->
+  <section>
+    <h2>Task 10 — Change Text Color</h2>
+    <p class="desc">Button click করলে paragraph-এর text color পরিবর্তন হবে।</p>
+    <p id="t10-para">This text will change color.</p>
+    <button id="t10-btn">Change Color</button>
+  </section>
+
+  <!-- Task 11 -->
+  <section>
+    <h2>Task 11 — Simple Login Check</h2>
+    <p class="desc">Username: admin, Password: 1234 হলে Login Successful দেখাবে।</p>
+    <input type="text" id="t11-username" placeholder="Username" /><br/>
+    <input type="password" id="t11-password" placeholder="Password" />
+    <button id="t11-btn">Login</button>
+    <p class="result" id="t11-result"></p>
+  </section>
+
+  <!-- Task 12 -->
+  <section>
+    <h2>Task 12 — Age Check</h2>
+    <p class="desc">18 বা তার বেশি হলে ভোট দিতে পারবে, নাহলে পারবে না।</p>
+    <input type="number" id="t12-age" placeholder="Enter your age" />
+    <button id="t12-btn">Check</button>
+    <p class="result" id="t12-result"></p>
+  </section>
+
+  <!-- Task 13 -->
+  <section>
+    <h2>Task 13 — Add Two Numbers</h2>
+    <p class="desc">দুটি number যোগ করে result দেখাবে।</p>
+    <input type="number" id="t13-num1" placeholder="Number 1" />
+    <input type="number" id="t13-num2" placeholder="Number 2" />
+    <button id="t13-btn">Add</button>
+    <p class="result" id="t13-result"></p>
+  </section>
+
+  <!-- Task 14 -->
+  <section>
+    <h2>Task 14 — Even or Odd</h2>
+    <p class="desc">Number দিয়ে check করবে Even নাকি Odd।</p>
+    <input type="number" id="t14-num" placeholder="Enter a number" />
+    <button id="t14-btn">Check</button>
+    <p class="result" id="t14-result"></p>
+  </section>
+
+  <!-- Task 15 -->
+  <section>
+    <h2>Task 15 — Simple To-Do List</h2>
+    <p class="desc">কাজ লিখে Add করলে নিচে list আকারে যোগ হবে।</p>
+    <input type="text" id="t15-input" placeholder="Enter a task" />
+    <button id="t15-btn">Add</button>
+    <ul id="todo-list"></ul>
+  </section>
+
+</main>
+
+<script>
+  /* ===== Task 1: Change Text ===== */
+  document.getElementById("t1-btn").addEventListener("click", function () {
+    document.getElementById("t1-heading").textContent = "Hello JavaScript";
+  });
+
+  /* ===== Task 2: Change Paragraph ===== */
+  document.getElementById("t2-btn").addEventListener("click", function () {
+    document.getElementById("t2-para").textContent = "I love JavaScript.";
+  });
+
+  /* ===== Task 3: Show & Hide ===== */
+  const t3Para = document.getElementById("t3-para");
+  document.getElementById("t3-show-btn").addEventListener("click", function () {
+    t3Para.style.display = "block";
+  });
+  document.getElementById("t3-hide-btn").addEventListener("click", function () {
+    t3Para.style.display = "none";
+  });
+
+  /* ===== Task 4: Change Background Color ===== */
+  const t4Colors = ["#f6d365", "#84fab0", "#a1c4fd", "#ffecd2", "#d4fc79"];
+  document.getElementById("t4-btn").addEventListener("click", function () {
+    const randomColor = t4Colors[Math.floor(Math.random() * t4Colors.length)];
+    document.getElementById("t4-box").style.backgroundColor = randomColor;
+  });
+
+  /* ===== Task 5: Increase Number ===== */
+  let t5Num = 0;
+  document.getElementById("t5-btn").addEventListener("click", function () {
+    t5Num++;
+    document.getElementById("t5-count").textContent = t5Num;
+  });
+
+  /* ===== Task 6: Decrease Number ===== */
+  let t6Num = 10;
+  document.getElementById("t6-btn").addEventListener("click", function () {
+    t6Num--;
+    document.getElementById("t6-count").textContent = t6Num;
+  });
+
+  /* ===== Task 7: Counter (Increase/Decrease/Reset) ===== */
+  let t7Num = 0;
+  const t7Display = document.getElementById("t7-count");
+  document.getElementById("t7-inc-btn").addEventListener("click", function () {
+    t7Num++;
+    t7Display.textContent = t7Num;
+  });
+  document.getElementById("t7-dec-btn").addEventListener("click", function () {
+    t7Num--;
+    t7Display.textContent = t7Num;
+  });
+  document.getElementById("t7-reset-btn").addEventListener("click", function () {
+    t7Num = 0;
+    t7Display.textContent = t7Num;
+  });
+
+  /* ===== Task 8: Input Value Show ===== */
+  document.getElementById("t8-btn").addEventListener("click", function () {
+    const name = document.getElementById("t8-input").value;
+    document.getElementById("t8-result").textContent = "Hello " + name;
+  });
+
+  /* ===== Task 9: Change Image ===== */
+  let t9Toggle = false;
+  document.getElementById("t9-btn").addEventListener("click", function () {
+    const img = document.getElementById("t9-img");
+    t9Toggle = !t9Toggle;
+    img.src = t9Toggle
+      ? "images/image-2.jpg"
+      : "images/image-1.jpg";
+  });
+
+  /* ===== Task 10: Change Text Color ===== */
+  const t10Colors = ["#e0574c", "#1e8e5a", "#3457d5", "#8e44ad", "#d35400"];
+  document.getElementById("t10-btn").addEventListener("click", function () {
+    const randomColor = t10Colors[Math.floor(Math.random() * t10Colors.length)];
+    document.getElementById("t10-para").style.color = randomColor;
+  });
+
+  /* ===== Task 11: Simple Login Check ===== */
+  document.getElementById("t11-btn").addEventListener("click", function () {
+    const username = document.getElementById("t11-username").value;
+    const password = document.getElementById("t11-password").value;
+    const result = document.getElementById("t11-result");
+    if (username === "admin" && password === "1234") {
+      result.textContent = "Login Successful";
+      result.style.color = "var(--success)";
+    } else {
+      result.textContent = "Invalid Username or Password";
+      result.style.color = "var(--danger)";
+    }
+  });
+
+  /* ===== Task 12: Age Check ===== */
+  document.getElementById("t12-btn").addEventListener("click", function () {
+    const age = Number(document.getElementById("t12-age").value);
+    const result = document.getElementById("t12-result");
+    if (age >= 18) {
+      result.textContent = "You can vote.";
+    } else {
+      result.textContent = "You cannot vote.";
+    }
+  });
+
+  /* ===== Task 13: Add Two Numbers ===== */
+  document.getElementById("t13-btn").addEventListener("click", function () {
+    const num1 = Number(document.getElementById("t13-num1").value);
+    const num2 = Number(document.getElementById("t13-num2").value);
+    document.getElementById("t13-result").textContent = "Result = " + (num1 + num2);
+  });
+
+  /* ===== Task 14: Even or Odd ===== */
+  document.getElementById("t14-btn").addEventListener("click", function () {
+    const num = Number(document.getElementById("t14-num").value);
+    const result = document.getElementById("t14-result");
+    result.textContent = num + " is " + (num % 2 === 0 ? "Even" : "Odd");
+  });
+
+  /* ===== Task 15: Simple To-Do List ===== */
+  document.getElementById("t15-btn").addEventListener("click", function () {
+    const input = document.getElementById("t15-input");
+    const taskText = input.value.trim();
+    if (taskText === "") return;
+    const li = document.createElement("li");
+    li.textContent = taskText;
+    document.getElementById("todo-list").appendChild(li);
+    input.value = "";
+  });
+</script>
+</body>
+</html>
